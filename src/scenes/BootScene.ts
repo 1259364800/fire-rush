@@ -36,9 +36,9 @@ export class BootScene extends Phaser.Scene {
     graphics.generateTexture('gate', 64, 128);
 
     graphics.clear();
-    graphics.fillStyle(0xFFE600, 1);
-    graphics.fillCircle(8, 8, 8);
-    graphics.generateTexture('bullet', 16, 16);
+    graphics.fillStyle(0xFFFFFF, 1);
+    graphics.fillCircle(12, 12, 12);
+    graphics.generateTexture('bullet', 24, 24);
 
     graphics.destroy();
   }

@@ -1,10 +1,13 @@
 import { Player } from '../entities/Player';
 import { InputManager } from '../managers/InputManager';
+import { ShootingSystem } from '../systems/ShootingSystem';
 import { GAME } from '../config';
 
 export class GameScene extends Phaser.Scene {
   private player!: Player;
   private trackGraphics!: Phaser.GameObjects.Graphics;
+  private shootingSystem!: ShootingSystem;
+  private targets: Phaser.GameObjects.Components.Transform[] = [];
   private centerX: number = 0;
 
   constructor() {
@@ -20,9 +23,12 @@ export class GameScene extends Phaser.Scene {
     this.player.setLaneConfig(GAME.laneWidth, GAME.laneSwitchSpeed);
     this.add.existing(this.player);
 
+    this.createTestTargets();
+
+    this.shootingSystem = new ShootingSystem(this);
     new InputManager(this, this.player);
 
-    this.add.text(this.centerX, 80, '← → / A D 换道，滑动屏幕换道', {
+    this.add.text(this.centerX, 80, '← → / A D 换道，滑动/点击屏幕换道，自动射击', {
       fontSize: '20px',
       color: '#FFFFFF'
     }).setOrigin(0.5);
@@ -45,9 +51,20 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
-  update(): void {
+  update(time: number, delta: number): void {
     this.player.update();
+    this.shootingSystem.update(time, delta, this.player, this.targets);
     this.scrollTrack();
+  }
+
+  private createTestTargets(): void {
+    const offsets = [-1, 0, 1];
+    offsets.forEach(offset => {
+      const x = this.centerX + offset * GAME.laneWidth;
+      const enemy = this.add.sprite(x, 400, 'enemy');
+      enemy.setScale(1.2);
+      this.targets.push(enemy);
+    });
   }
 
   private createTrack(): void {
