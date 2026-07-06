@@ -17,3 +17,10 @@ export const GameConfig: Phaser.Types.Core.GameConfig = {
   },
   scene: [BootScene, MenuScene, GameScene, BossScene, ResultScene]
 };
+
+export const GAME = {
+  laneCount: 3,
+  laneWidth: 140,
+  playerY: 1000,
+  laneSwitchSpeed: 0.25
+};
